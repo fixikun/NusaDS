@@ -40,4 +40,5 @@
     <color name="statusError">#D51F12</color>
 
     <color name="white">#FFF</color>
+    <color name="nusaIconBackground">#58DFEA</color>
 </resources>
