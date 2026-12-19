@@ -5,6 +5,7 @@ import android.view.View
 import me.magnum.melonds.common.vibration.TouchVibrator
 import me.magnum.melonds.domain.model.Input
 import me.magnum.melonds.domain.model.Point
+import me.magnum.melonds.ui.emulator.input.view.PressFeedbackView
 import kotlin.math.pow
 
 abstract class MultiButtonInputHandler(inputListener: IInputListener, enableHapticFeedback: Boolean, touchVibrator: TouchVibrator) : FeedbackInputHandler(inputListener, enableHapticFeedback, touchVibrator) {
@@ -77,8 +78,12 @@ abstract class MultiButtonInputHandler(inputListener: IInputListener, enableHapt
             performHapticFeedback(v, HapticFeedbackType.KEY_PRESS)
         }
 
+        val pressedInputsChanged = pressedInputs != newPressedInputs
         pressedInputs.clear()
         pressedInputs.addAll(newPressedInputs)
+        if (pressedInputsChanged) {
+            (v as? PressFeedbackView)?.onPressedInputsChanged(pressedInputs)
+        }
 
         return true
     }

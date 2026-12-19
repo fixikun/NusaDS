@@ -2,23 +2,34 @@ package me.magnum.melonds.ui.settings.fragments
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.core.content.edit
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
+import androidx.preference.PreferenceManager
 import androidx.preference.SeekBarPreference
 import androidx.preference.SwitchPreference
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import me.magnum.melonds.R
+import me.magnum.melonds.common.DirectoryAccessValidator
+import me.magnum.melonds.common.UriPermissionManager
 import me.magnum.melonds.common.vibration.TouchVibrator
+import me.magnum.melonds.ui.emulator.input.skin.ButtonSkin
 import me.magnum.melonds.ui.inputsetup.InputSetupActivity
 import me.magnum.melonds.ui.layouts.LayoutListActivity
+import me.magnum.melonds.ui.settings.PreferenceFragmentHelper
 import me.magnum.melonds.ui.settings.PreferenceFragmentTitleProvider
 import me.magnum.melonds.ui.settings.preferences.SoftwareInputBehaviourPreference
-import javax.inject.Inject
+import me.magnum.melonds.ui.settings.preferences.StoragePickerPreference
 
 @AndroidEntryPoint
 class InputPreferencesFragment : BasePreferenceFragment(), PreferenceFragmentTitleProvider {
 
     @Inject lateinit var vibrator: TouchVibrator
+    @Inject lateinit var uriPermissionManager: UriPermissionManager
+    @Inject lateinit var directoryAccessValidator: DirectoryAccessValidator
+
+    private val helper by lazy { PreferenceFragmentHelper(this, uriPermissionManager, directoryAccessValidator) }
 
     private lateinit var softInputBehaviourPreference: SoftwareInputBehaviourPreference
 
@@ -50,6 +61,16 @@ class InputPreferencesFragment : BasePreferenceFragment(), PreferenceFragmentTit
         layoutsPreference.setOnPreferenceClickListener {
             val intent = Intent(requireContext(), LayoutListActivity::class.java)
             startActivity(intent)
+            true
+        }
+
+        val skinDirectoryPreference = findPreference<StoragePickerPreference>(ButtonSkin.PREF_SKIN_DIRECTORY)!!
+        helper.setupStoragePickerPreference(skinDirectoryPreference)
+        findPreference<Preference>("input_button_skin_clear")!!.setOnPreferenceClickListener {
+            PreferenceManager.getDefaultSharedPreferences(requireContext()).edit {
+                remove(ButtonSkin.PREF_SKIN_DIRECTORY)
+            }
+            skinDirectoryPreference.summary = null
             true
         }
     }

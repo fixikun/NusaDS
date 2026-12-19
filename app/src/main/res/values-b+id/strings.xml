@@ -629,4 +629,10 @@
     </string-array>
     <string name="soft_patch_applied">Patch diterapkan: %1$s</string>
     <string name="soft_patch_failed">Patch gagal diterapkan: %1$s</string>
+    <string name="button_press_effect">Efek tekan tombol</string>
+    <string name="button_press_effect_summary">Tombol mengecil dan menyala saat ditekan</string>
+    <string name="button_skin_directory">Folder skin tombol</string>
+    <string name="button_skin_clear">Pakai tombol bawaan</string>
+    <string name="button_skin_help_title">Cara kerja skin tombol</string>
+    <string name="button_skin_help">Taruh file PNG di satu folder: dpad, buttons, l, r, start, select, lid, pause, fast_forward, reset, swap_screens, quick_save, quick_load, rewind, microphone, toggle_input. Tambahkan file kedua berakhiran _pressed (misalnya buttons_pressed.png) untuk gambar saat tombol ditekan. Perubahan berlaku saat game berikutnya dimulai.</string>
 </resources>

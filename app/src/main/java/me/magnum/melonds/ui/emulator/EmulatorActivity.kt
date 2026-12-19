@@ -83,6 +83,7 @@ import me.magnum.melonds.ui.emulator.input.FrontendInputHandler
 import me.magnum.melonds.ui.emulator.input.INativeInputListener
 import me.magnum.melonds.ui.emulator.input.InputProcessor
 import me.magnum.melonds.ui.emulator.input.MelonTouchHandler
+import me.magnum.melonds.ui.emulator.input.skin.ButtonSkin
 import me.magnum.melonds.ui.emulator.model.EmulatorOverlay
 import me.magnum.melonds.ui.emulator.model.EmulatorState
 import me.magnum.melonds.ui.emulator.model.EmulatorUiEvent
@@ -145,6 +146,12 @@ class EmulatorActivity : AppCompatActivity() {
             extras
         }
     )
+
+    private val buttonSkin by lazy { ButtonSkin.loadFromPreferences(this) }
+
+    private fun createRuntimeLayoutViewBuilderFactory(): RuntimeLayoutComponentViewBuilderFactory {
+        return RuntimeLayoutComponentViewBuilderFactory(buttonSkin, ButtonSkin.isPressEffectEnabled(this))
+    }
 
     @Inject
     lateinit var secondaryDisplaySelector: SecondaryDisplaySelector
@@ -328,7 +335,7 @@ class EmulatorActivity : AppCompatActivity() {
         }
 
         binding.textFps.visibility = View.INVISIBLE
-        binding.viewLayoutControls.setLayoutComponentViewBuilderFactory(RuntimeLayoutComponentViewBuilderFactory())
+        binding.viewLayoutControls.setLayoutComponentViewBuilderFactory(createRuntimeLayoutViewBuilderFactory())
         binding.viewLayoutControls.apply {
             setFrontendInputHandler(frontendInputHandler)
             setSystemInputHandler(melonTouchHandler)
@@ -655,7 +662,7 @@ class EmulatorActivity : AppCompatActivity() {
                 frameRenderCoordinator = frameRenderCoordinator,
             ).apply {
                 layoutView.apply {
-                    setLayoutComponentViewBuilderFactory(RuntimeLayoutComponentViewBuilderFactory())
+                    setLayoutComponentViewBuilderFactory(createRuntimeLayoutViewBuilderFactory())
                     setFrontendInputHandler(frontendInputHandler)
                     setSystemInputHandler(melonTouchHandler)
                     viewModel.runtimeLayout.value?.let {

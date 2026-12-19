@@ -5,15 +5,24 @@ import android.view.View
 import me.magnum.melonds.R
 import me.magnum.melonds.domain.model.layout.LayoutComponent
 import me.magnum.melonds.ui.common.LayoutComponentViewBuilder
+import me.magnum.melonds.ui.emulator.input.skin.ButtonSkin
 import me.magnum.melonds.ui.emulator.input.view.ToggleableImageView
 
-class ToggleableSingleButtonLayoutComponentViewBuilder(private val layoutComponent: LayoutComponent) : LayoutComponentViewBuilder() {
+class ToggleableSingleButtonLayoutComponentViewBuilder(
+    private val layoutComponent: LayoutComponent,
+    private val skin: ButtonSkin = ButtonSkin.EMPTY,
+    private val pressEffectEnabled: Boolean = true,
+) : LayoutComponentViewBuilder() {
 
     override fun build(context: Context): View {
         return ToggleableImageView(context).apply {
             val drawables = getToggleableImageViewDrawables()
             enabledDrawable = drawables.first
             disabledDrawable = drawables.second
+            // Skin images: <name>.png when on, <name>_off.png when off
+            enabledImage = skin.normalImage(layoutComponent)
+            disabledImage = skin.normalImage(layoutComponent, "_off") ?: enabledImage
+            this.pressEffectEnabled = this@ToggleableSingleButtonLayoutComponentViewBuilder.pressEffectEnabled
         }
     }
 

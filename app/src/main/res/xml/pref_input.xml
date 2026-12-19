@@ -49,4 +49,31 @@
             app:iconSpaceReserved="false"
             android:defaultValue="50"
             android:max="100" />
+
+    <SwitchPreference
+            android:key="input_button_press_effect"
+            android:title="@string/button_press_effect"
+            android:summary="@string/button_press_effect_summary"
+            app:iconSpaceReserved="false"
+            android:defaultValue="true" />
+
+    <me.magnum.melonds.ui.settings.preferences.StoragePickerPreference
+            android:key="input_button_skin_dir"
+            android:title="@string/button_skin_directory"
+            app:iconSpaceReserved="false"
+            app:type="directory"
+            app:permissions="read"
+            app:persistPermissions="true" />
+
+    <Preference
+            android:key="input_button_skin_clear"
+            android:title="@string/button_skin_clear"
+            app:iconSpaceReserved="false" />
+
+    <Preference
+            android:key="input_button_skin_help"
+            android:title="@string/button_skin_help_title"
+            android:summary="@string/button_skin_help"
+            android:selectable="false"
+            app:iconSpaceReserved="false" />
 </PreferenceScreen>
