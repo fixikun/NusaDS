@@ -1,0 +1,102 @@
+name: NusaDS Build
+
+on:
+  push:
+    branches: [ 'master', 'rebrand-nusads', 'feature/**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nusads-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: zulu
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Set up signing
+        env:
+          NUSADS_KEYSTORE: ${{ secrets.NUSADS_KEYSTORE }}
+          NUSADS_KEYSTORE_PASSWORD: ${{ secrets.NUSADS_KEYSTORE_PASSWORD }}
+        run: |
+          KEYSTORE="${{ runner.temp }}/nusads.jks"
+          if [ -n "$NUSADS_KEYSTORE" ]; then
+            echo "$NUSADS_KEYSTORE" | base64 -d > "$KEYSTORE"
+            PASSWORD="$NUSADS_KEYSTORE_PASSWORD"
+            echo "Signing with the NUSADS_KEYSTORE secret"
+          else
+            # No secret yet: sign with a throwaway key. The APK installs fine, but each build has a different
+            # signature, so updating needs an uninstall first. Add NUSADS_KEYSTORE to keep one signature.
+            PASSWORD="nusads-temporary"
+            keytool -genkeypair -keystore "$KEYSTORE" -storepass "$PASSWORD" -keypass "$PASSWORD" \
+              -alias melonds -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NusaDS temporary"
+            echo "::warning::NUSADS_KEYSTORE secret not set, APK signed with a temporary key"
+          fi
+          {
+            echo "MELONDS_KEYSTORE=$KEYSTORE"
+            echo "MELONDS_KEYSTORE_PASSWORD=$PASSWORD"
+            echo "MELONDS_KEY_ALIAS=melonds"
+            echo "MELONDS_KEY_PASSWORD=$PASSWORD"
+          } >> local.properties
+
+      - name: Build NusaDS
+        run: |
+          set -o pipefail
+          COMMIT=$(git rev-parse --short HEAD)
+          sed -i -e 's/\(versionName = "\)\(.*\)\("\)/\1\2-nusads ('"$COMMIT"')\3/g' buildSrc/src/main/kotlin/AppConfig.kt
+          chmod +x ./gradlew
+          ./gradlew :app:assembleGitHubProdRelease --stacktrace 2>&1 | tee build.log
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NusaDS-${{ github.ref_name }}
+          path: app/build/outputs/apk/gitHubProd/release/*.apk
+
+      - name: Publish build as a release
+        uses: ncipollo/release-action@v1
+        with:
+          allowUpdates: true
+          prerelease: true
+          removeArtifacts: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag: build-${{ github.ref_name }}
+          commit: ${{ github.sha }}
+          name: 'NusaDS build (${{ github.ref_name }})'
+          body: 'Latest NusaDS build from the ${{ github.ref_name }} branch, commit ${{ github.sha }}.'
+          artifacts: app/build/outputs/apk/gitHubProd/release/*.apk
+          artifactContentType: application/vnd.android.package-archive
+
+      # Save the end of the build log to the ci-logs branch so failures can be read without signing in to GitHub.
+      - name: Save build log
+        if: always()
+        run: |
+          [ -f build.log ] || echo "No build log (failed before the Gradle step)" > build.log
+          LOG_DIR=$(mktemp -d)
+          grep -E "^e: |error:|FAILED|What went wrong" -A3 build.log > "$LOG_DIR/errors.txt" || true
+          tail -n 400 build.log > "$LOG_DIR/build-tail.txt"
+          echo "${{ job.status }} ${{ github.sha }}" > "$LOG_DIR/status.txt"
+          cd "$LOG_DIR"
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q -b ci-logs
+          git add -A
+          git commit -q -m "Build log for ${{ github.ref_name }} @ ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-logs

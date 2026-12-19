@@ -4,11 +4,8 @@ name: melonDS Android Nightly Build
 
 # Controls when the action will run.
 on:
-  # Triggers the workflow on push to any branch
-  push:
-    branches: [ '**' ]
-
-  # Allows you to run this workflow manually from the Actions tab
+  # NusaDS: upstream nightly build, kept for reference. It needs upstream's signing secrets, so it only runs by hand.
+  # NusaDS builds come from nusads.yaml.
   workflow_dispatch:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
