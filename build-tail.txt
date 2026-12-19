@@ -1,0 +1,400 @@
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:380:34: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   380 |             auto username = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmcfg.username);
+C/C++:       |                                  ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:396:54: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   396 |             auto message = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmcfg.message);;
+C/C++:       |                                                      ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:396:33: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   396 |             auto message = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmcfg.message);;
+C/C++:       |                                 ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 8 warnings generated.
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/MelonDSNandJNI.cpp:208:31: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   208 |     std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert;
+C/C++:       |                               ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/MelonDSNandJNI.cpp:208:10: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   208 |     std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert;
+C/C++:       |          ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 2 warnings generated.
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/OpenGLContext.cpp:110:23: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+C/C++:   110 |     EGLConfig configs[numConfigs];
+C/C++:       |                       ^~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/OpenGLContext.cpp:110:23: note: read of non-const variable 'numConfigs' is not allowed in a constant expression
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/OpenGLContext.cpp:92:12: note: declared here
+C/C++:    92 |     EGLint numConfigs;
+C/C++:       |            ^
+C/C++: 1 warning generated.
+
+> Task :rcheevos-api:compileKotlin
+w: file:///home/runner/work/NusaDS/NusaDS/rcheevos-api/src/main/java/me/magnum/rcheevosapi/RAApi.kt:271:22 Unchecked cast of 'Unit' to 'T (of fun <T : Any> get)'.
+w: file:///home/runner/work/NusaDS/NusaDS/rcheevos-api/src/main/java/me/magnum/rcheevosapi/RAApi.kt:308:22 Unchecked cast of 'Unit' to 'T (of fun <T : Any> post)'.
+
+> Task :app:buildCMakeRelWithDebInfo[armeabi-v7a]
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:192:10: warning: address of function 'glCreateShader' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   192 |     if (!glCreateShader)
+C/C++:       |         ~^~~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:192:10: note: prefix with the address-of operator to silence this warning
+C/C++:   192 |     if (!glCreateShader)
+C/C++:       |          ^
+C/C++:       |          &
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:227:10: warning: address of function 'glLinkProgram' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   227 |     if (!glLinkProgram)
+C/C++:       |         ~^~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:227:10: note: prefix with the address-of operator to silence this warning
+C/C++:   227 |     if (!glLinkProgram)
+C/C++:       |          ^
+C/C++:       |          &
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:29: warning: address of function 'glDeleteShader' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |                            ~^~~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:29: note: prefix with the address-of operator to silence this warning
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |                             ^
+C/C++:       |                             &
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:10: warning: address of function 'glCreateShader' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |         ~^~~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:10: note: prefix with the address-of operator to silence this warning
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |          ^
+C/C++:       |          &
+C/C++: 4 warnings generated.
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/net/Netplay.cpp:444:95: warning: format specifies type 'unsigned long' but the argument has type 'size_t' (aka 'unsigned int') [-Wformat]
+C/C++:   444 |         printf("[MC] recv blob data, type=%d pos=%08X len=%08X data=%08lX\n", type, pos, len, pkt->dataLength-16);
+C/C++:       |                                                                     ~~~~~                     ^~~~~~~~~~~~~~~~~~
+C/C++:       |                                                                     %08zX
+C/C++: 1 warning generated.
+
+> Task :rcheevos-api:compileJava NO-SOURCE
+> Task :rcheevos-api:classes UP-TO-DATE
+> Task :rcheevos-api:jar
+> Task :app:configureCMakeRelWithDebInfo[x86_64]
+
+> Task :app:buildCMakeRelWithDebInfo[x86_64]
+C/C++: ninja: Entering directory `/home/runner/work/NusaDS/NusaDS/app/.cxx/RelWithDebInfo/4l285384/x86_64'
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:102:61: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   102 |         std::u16string username = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmwareConfig.username);
+C/C++:       |                                                             ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:102:40: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   102 |         std::u16string username = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmwareConfig.username);
+C/C++:       |                                        ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:137:60: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   137 |         std::u16string message = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmwareConfig.message);
+C/C++:       |                                                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:137:39: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   137 |         std::u16string message = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmwareConfig.message);
+C/C++:       |                                       ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:380:55: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   380 |             auto username = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmcfg.username);
+C/C++:       |                                                       ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:380:34: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   380 |             auto username = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmcfg.username);
+C/C++:       |                                  ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:396:54: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   396 |             auto message = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmcfg.message);;
+C/C++:       |                                                      ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/EmulatorArgsBuilder.cpp:396:33: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   396 |             auto message = std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>{}.from_bytes(firmcfg.message);;
+C/C++:       |                                 ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 8 warnings generated.
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/MelonDSNandJNI.cpp:208:31: warning: 'codecvt_utf8_utf16<char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   208 |     std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert;
+C/C++:       |                               ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/codecvt:568:28: note: 'codecvt_utf8_utf16<char16_t>' has been explicitly marked deprecated here
+C/C++:   568 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 codecvt_utf8_utf16 : public __codecvt_utf8_utf16<_Elem> {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/MelonDSNandJNI.cpp:208:10: warning: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' is deprecated [-Wdeprecated-declarations]
+C/C++:   208 |     std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> convert;
+C/C++:       |          ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/locale:3114:28: note: 'wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t>' has been explicitly marked deprecated here
+C/C++:  3114 | class _LIBCPP_TEMPLATE_VIS _LIBCPP_DEPRECATED_IN_CXX17 wstring_convert {
+C/C++:       |                            ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:982:41: note: expanded from macro '_LIBCPP_DEPRECATED_IN_CXX17'
+C/C++:   982 | #    define _LIBCPP_DEPRECATED_IN_CXX17 _LIBCPP_DEPRECATED
+C/C++:       |                                         ^
+C/C++: /usr/local/lib/android/sdk/ndk/28.0.13004108/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1/__config:955:49: note: expanded from macro '_LIBCPP_DEPRECATED'
+C/C++:   955 | #      define _LIBCPP_DEPRECATED __attribute__((__deprecated__))
+C/C++:       |                                                 ^
+C/C++: 2 warnings generated.
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/OpenGLContext.cpp:110:23: warning: variable length arrays in C++ are a Clang extension [-Wvla-cxx-extension]
+C/C++:   110 |     EGLConfig configs[numConfigs];
+C/C++:       |                       ^~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/OpenGLContext.cpp:110:23: note: read of non-const variable 'numConfigs' is not allowed in a constant expression
+C/C++: /home/runner/work/NusaDS/NusaDS/app/src/main/cpp/OpenGLContext.cpp:92:12: note: declared here
+C/C++:    92 |     EGLint numConfigs;
+C/C++:       |            ^
+C/C++: 1 warning generated.
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:192:10: warning: address of function 'glCreateShader' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   192 |     if (!glCreateShader)
+C/C++:       |         ~^~~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:192:10: note: prefix with the address-of operator to silence this warning
+C/C++:   192 |     if (!glCreateShader)
+C/C++:       |          ^
+C/C++:       |          &
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:227:10: warning: address of function 'glLinkProgram' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   227 |     if (!glLinkProgram)
+C/C++:       |         ~^~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:227:10: note: prefix with the address-of operator to silence this warning
+C/C++:   227 |     if (!glLinkProgram)
+C/C++:       |          ^
+C/C++:       |          &
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:29: warning: address of function 'glDeleteShader' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |                            ~^~~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:29: note: prefix with the address-of operator to silence this warning
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |                             ^
+C/C++:       |                             &
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:10: warning: address of function 'glCreateShader' will always evaluate to 'true' [-Wpointer-bool-conversion]
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |         ~^~~~~~~~~~~~~~
+C/C++: /home/runner/work/NusaDS/NusaDS/melonDS-android-lib/src/OpenGLSupport.cpp:285:10: note: prefix with the address-of operator to silence this warning
+C/C++:   285 |     if (!glCreateShader || !glDeleteShader)
+C/C++:       |          ^
+C/C++:       |          &
+C/C++: 4 warnings generated.
+
+> Task :app:preGitHubProdReleaseBuild UP-TO-DATE
+> Task :app:mergeGitHubProdReleaseJniLibFolders
+> Task :masterswitch:preBuild UP-TO-DATE
+> Task :masterswitch:preReleaseBuild UP-TO-DATE
+> Task :masterswitch:mergeReleaseJniLibFolders
+> Task :masterswitch:mergeReleaseNativeLibs NO-SOURCE
+> Task :masterswitch:copyReleaseJniLibsProjectOnly
+> Task :masterswitch:generateReleaseResources
+> Task :masterswitch:packageReleaseResources
+> Task :masterswitch:processReleaseNavigationResources
+> Task :app:mergeGitHubProdReleaseNativeLibs
+> Task :masterswitch:javaPreCompileRelease
+> Task :masterswitch:parseReleaseLocalResources
+> Task :app:stripGitHubProdReleaseDebugSymbols
+> Task :masterswitch:prepareReleaseArtProfile
+> Task :app:checkGitHubProdReleaseDuplicateClasses
+> Task :masterswitch:generateReleaseRFile
+> Task :app:extractGitHubProdReleaseNativeSymbolTables
+> Task :app:mergeGitHubProdReleaseArtProfile
+> Task :app:mergeGitHubProdReleaseNativeDebugMetadata
+> Task :app:dataBindingMergeDependencyArtifactsGitHubProdRelease
+> Task :app:generateGitHubProdReleaseResources
+> Task :masterswitch:compileReleaseKotlin
+> Task :masterswitch:compileReleaseJavaWithJavac NO-SOURCE
+> Task :masterswitch:mergeReleaseGeneratedProguardFiles
+> Task :masterswitch:exportReleaseConsumerProguardFiles
+> Task :app:packageGitHubProdReleaseResources
+> Task :app:processGitHubProdReleaseNavigationResources
+> Task :app:mergeGitHubProdReleaseResources
+> Task :masterswitch:bundleLibCompileToJarRelease
+> Task :app:parseGitHubProdReleaseLocalResources
+> Task :app:javaPreCompileGitHubProdRelease
+> Task :app:dataBindingGenBaseClassesGitHubProdRelease
+> Task :app:generateGitHubProdReleaseRFile
+> Task :masterswitch:extractProguardFiles
+> Task :masterswitch:processReleaseJavaRes
+> Task :masterswitch:writeReleaseAarMetadata
+> Task :masterswitch:processReleaseManifest
+> Task :masterswitch:mergeReleaseJavaResource
+> Task :app:checkGitHubProdReleaseAarMetadata
+> Task :app:mapGitHubProdReleaseSourceSetPaths
+> Task :masterswitch:generateReleaseLibraryProguardRules
+> Task :app:compileGitHubProdReleaseNavigationResources
+> Task :app:createGitHubProdReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksGitHubProdRelease
+> Task :masterswitch:extractDeepLinksRelease
+> Task :app:processGitHubProdReleaseMainManifest
+> Task :app:processGitHubProdReleaseManifest
+> Task :masterswitch:mapReleaseSourceSetPaths
+> Task :app:processGitHubProdReleaseManifestForPackage
+> Task :masterswitch:compileReleaseLibraryResources
+> Task :app:extractProguardFiles
+> Task :app:mergeGitHubProdReleaseStartupProfile
+> Task :app:generateGitHubProdReleaseAssets UP-TO-DATE
+> Task :masterswitch:generateReleaseAssets UP-TO-DATE
+> Task :masterswitch:mergeReleaseAssets
+> Task :app:mergeGitHubProdReleaseAssets
+> Task :app:compressGitHubProdReleaseAssets
+> Task :app:extractGitHubProdReleaseVersionControlInfo
+> Task :masterswitch:generateReleaseLintModel
+> Task :masterswitch:prepareLintJarForPublish
+> Task :masterswitch:checkReleaseAarMetadata
+> Task :masterswitch:extractDeepLinksForAarRelease
+> Task :app:processGitHubProdReleaseResources
+> Task :masterswitch:minifyReleaseWithR8
+> Task :masterswitch:extractReleaseAnnotations
+> Task :masterswitch:bundleLibRuntimeToJarRelease
+> Task :masterswitch:mergeReleaseConsumerProguardFiles
+> Task :masterswitch:createFullJarRelease
+> Task :masterswitch:syncReleaseLibJars
+> Task :masterswitch:bundleReleaseLocalLintAar
+> Task :masterswitch:writeReleaseLintModelMetadata
+> Task :masterswitch:generateReleaseLintVitalModel
+> Task :app:collectGitHubProdReleaseDependencies
+> Task :app:sdkGitHubProdReleaseDependencyData
+> Task :app:validateSigningGitHubProdRelease
+> Task :app:writeGitHubProdReleaseAppMetadata
+> Task :app:writeGitHubProdReleaseSigningConfigVersions
+> Task :app:kspGitHubProdReleaseKotlin
+> Task :masterswitch:lintVitalAnalyzeRelease
+> Task :app:compileGitHubProdReleaseKotlin
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/common/vibration/Api26VibratorDelegate.kt:29:22 'fun vibrate(p0: LongArray!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/impl/layout/DeviceLayoutDisplayMapper.kt:28:21 'fun getRealSize(p0: Point!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/migrations/Migration35to36.kt:42:24 'fun getRealSize(p0: Point!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/ui/emulator/input/EmulatorRumbleManager.kt:41:32 'val vibrator: Vibrator!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/ui/settings/PreferenceFragmentHelper.kt:119:27 Unchecked cast of 'Any!' to 'Set<String>'.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/ui/settings/PreferenceFragmentHelper.kt:137:27 Unchecked cast of 'Any!' to 'Set<String>'.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/utils/BitmapRegionDecoderCompat.kt:12:33 'static fun newInstance(p0: InputStream, p1: Boolean): BitmapRegionDecoder?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/utils/FileUtils.kt:136:31 Java type mismatch: inferred type is 'Any?', but 'Any' was expected.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/utils/WindowManagerCompat.kt:22:41 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/NusaDS/NusaDS/app/src/main/java/me/magnum/melonds/utils/WindowManagerCompat.kt:24:21 'fun getRealSize(p0: Point!): Unit' is deprecated. Deprecated in Java.
+
+> Task :app:compileGitHubProdReleaseJavaWithJavac
+> Task :app:hiltCollectClassesGitHubProdRelease
+> Task :app:hiltAggregateDepsGitHubProdRelease
+> Task :app:processGitHubProdReleaseJavaRes
+> Task :app:hiltJavaCompileGitHubProdRelease
+> Task :app:transformGitHubProdReleaseClassesWithAsm
+> Task :app:mergeGitHubProdReleaseGeneratedProguardFiles
+> Task :app:copyRoomSchemas NO-SOURCE
+> Task :app:mergeGitHubProdReleaseJavaResource
+> Task :app:expandGitHubProdReleaseArtProfileWildcards
+> Task :app:generateGitHubProdReleaseLintVitalReportModel
+> Task :app:produceGitHubProdReleaseComposeMapping
+> Task :app:reportGitHubProdReleaseComposeMappingErrors
+> Task :app:minifyGitHubProdReleaseWithR8
+> Task :app:lintVitalAnalyzeGitHubProdRelease
+> Task :app:lintVitalReportGitHubProdRelease
+> Task :app:lintVitalGitHubProdRelease
+> Task :app:mergeGitHubProdReleaseComposeMapping
+> Task :app:convertShrunkResourcesToBinaryGitHubProdRelease
+> Task :app:compileGitHubProdReleaseArtProfile
+> Task :app:optimizeGitHubProdReleaseResources
+> Task :app:packageGitHubProdRelease
+> Task :app:createGitHubProdReleaseApkListingFileRedirect
+> Task :app:assembleGitHubProdRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/NusaDS/NusaDS/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 12m 51s
+108 actionable tasks: 108 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
