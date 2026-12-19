@@ -662,4 +662,6 @@
     <string name="multiplayer_error_discovery_failed">Discovery failed</string>
     <string name="multiplayer_error_lan_init_failed">Failed to initialize LAN session</string>
     <string name="multiplayer_error_permission_denied">Required permissions not granted</string>
+    <string name="soft_patch_applied">Patch applied: %1$s</string>
+    <string name="soft_patch_failed">Patch not applied: %1$s</string>
 </resources>

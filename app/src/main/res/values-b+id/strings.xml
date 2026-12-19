@@ -627,4 +627,6 @@
         <item>Pas bawah</item>
         <item>Pas kanan</item>
     </string-array>
+    <string name="soft_patch_applied">Patch diterapkan: %1$s</string>
+    <string name="soft_patch_failed">Patch gagal diterapkan: %1$s</string>
 </resources>

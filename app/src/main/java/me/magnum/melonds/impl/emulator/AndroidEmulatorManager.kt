@@ -2,6 +2,10 @@ package me.magnum.melonds.impl.emulator
 
 import android.content.Context
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+import android.widget.Toast
 import androidx.documentfile.provider.DocumentFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -10,7 +14,9 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import me.magnum.melonds.MelonEmulator
+import me.magnum.melonds.R
 import me.magnum.melonds.common.PermissionHandler
+import me.magnum.melonds.common.patching.RomPatcher
 import me.magnum.melonds.common.romprocessors.RomFileProcessorFactory
 import me.magnum.melonds.common.runtime.ScreenshotFrameBufferProvider
 import me.magnum.melonds.domain.model.Cheat
@@ -44,6 +50,8 @@ class AndroidEmulatorManager(
 
     private val _emulatorEvents = MutableSharedFlow<EmulatorEvent>(extraBufferCapacity = Int.MAX_VALUE)
     override val emulatorEvents: Flow<EmulatorEvent> = _emulatorEvents.asSharedFlow()
+
+    private val romPatcher = RomPatcher(context)
 
     private val achievementsSharedFlow = MutableSharedFlow<RAEvent>(replay = 0, extraBufferCapacity = Int.MAX_VALUE)
 
@@ -88,7 +96,8 @@ class AndroidEmulatorManager(
         return withContext(Dispatchers.IO) {
             val fileRomDocument = DocumentFile.fromSingleUri(context, rom.uri) ?: return@withContext RomLaunchResult.LaunchFailedRomNotFound
             val fileRomProcessor = romFileProcessorFactory.getFileRomProcessorForDocument(fileRomDocument)
-            val romUri = fileRomProcessor?.getRealRomUri(rom) ?: return@withContext RomLaunchResult.LaunchFailedRomNotSupported
+            val realRomUri = fileRomProcessor?.getRealRomUri(rom) ?: return@withContext RomLaunchResult.LaunchFailedRomNotSupported
+            val romUri = applySoftPatch(rom, realRomUri)
 
             setupEmulator(getRomEmulatorConfiguration(rom))
 
@@ -126,6 +135,32 @@ class AndroidEmulatorManager(
 
                 RomLaunchResult.LaunchSuccessful(loadResult != MelonEmulator.LoadResult.SUCCESS_GBA_FAILED)
             }
+        }
+    }
+
+    /**
+     * Applies a patch file found next to the ROM (soft-patching). If patching fails, the original ROM is loaded and the
+     * user is told why, so a broken patch never stops a game from starting.
+     */
+    private fun applySoftPatch(rom: Rom, romUri: Uri): Uri {
+        return try {
+            val result = romPatcher.patchRomIfNeeded(rom, romUri) ?: return romUri
+            showToast(context.getString(R.string.soft_patch_applied, result.patchName))
+            result.romUri
+        } catch (e: Exception) {
+            Log.e("AndroidEmulatorManager", "Soft-patching failed", e)
+            showToast(context.getString(R.string.soft_patch_failed, e.message ?: e.javaClass.simpleName))
+            romUri
+        } catch (e: OutOfMemoryError) {
+            Log.e("AndroidEmulatorManager", "Soft-patching ran out of memory", e)
+            showToast(context.getString(R.string.soft_patch_failed, "out of memory"))
+            romUri
+        }
+    }
+
+    private fun showToast(message: String) {
+        Handler(Looper.getMainLooper()).post {
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
     }
 
