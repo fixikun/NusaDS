@@ -182,12 +182,12 @@ object PatchApplier {
                         }
                         2 -> { // SourceCopy
                             val offset = reader.readVarint()
-                            sourceRelative += (if (offset and 1L == 1L) -1 else 1) * (offset shr 1)
+                            sourceRelative += (if ((offset and 1L) == 1L) -1 else 1) * (offset shr 1)
                             for (i in 0 until length) out.put(outPos++, src.get((sourceRelative++).toInt()))
                         }
                         else -> { // TargetCopy, may overlap the bytes being written so copy one at a time
                             val offset = reader.readVarint()
-                            targetRelative += (if (offset and 1L == 1L) -1 else 1) * (offset shr 1)
+                            targetRelative += (if ((offset and 1L) == 1L) -1 else 1) * (offset shr 1)
                             for (i in 0 until length) out.put(outPos++, out.get((targetRelative++).toInt()))
                         }
                     }
@@ -260,11 +260,11 @@ object PatchApplier {
         }
         reader.pos = 4
         val headerIndicator = reader.readByte().toInt() and 0xFF
-        if (headerIndicator and 0x01 != 0) {
+        if ((headerIndicator and 0x01) != 0) {
             throw PatchException.Unsupported("This xdelta patch uses secondary compression. Re-create it with \"xdelta3 -S none\" or convert it to BPS.")
         }
-        if (headerIndicator and 0x02 != 0) throw PatchException.Unsupported("xdelta patches with a custom code table are not supported")
-        if (headerIndicator and 0x04 != 0) {
+        if ((headerIndicator and 0x02) != 0) throw PatchException.Unsupported("xdelta patches with a custom code table are not supported")
+        if ((headerIndicator and 0x04) != 0) {
             val appHeaderLength = reader.readVcdInt()
             reader.pos += appHeaderLength.toInt()
         }
@@ -278,11 +278,11 @@ object PatchApplier {
             while (reader.remaining() > 0) {
                 val windowIndicator = reader.readByte().toInt() and 0xFF
                 var segment = ByteArray(0)
-                if (windowIndicator and (VCD_SOURCE or VCD_TARGET) != 0) {
+                if ((windowIndicator and (VCD_SOURCE or VCD_TARGET)) != 0) {
                     val segmentLength = reader.readVcdInt().toInt()
                     val segmentPosition = reader.readVcdInt()
                     segment = ByteArray(segmentLength)
-                    if (windowIndicator and VCD_SOURCE != 0) {
+                    if ((windowIndicator and VCD_SOURCE) != 0) {
                         if (segmentPosition + segmentLength > src.capacity()) throw PatchException.WrongSourceRom(format)
                         val view = src.duplicate()
                         view.position(segmentPosition.toInt())
@@ -303,7 +303,7 @@ object PatchApplier {
                 val dataLength = reader.readVcdInt().toInt()
                 val instLength = reader.readVcdInt().toInt()
                 val addrLength = reader.readVcdInt().toInt()
-                if (windowIndicator and VCD_ADLER32 != 0) reader.pos += 4
+                if ((windowIndicator and VCD_ADLER32) != 0) reader.pos += 4
 
                 val data = PatchReader(patch, format).also { it.pos = reader.pos }
                 val instEnd = reader.pos + dataLength + instLength
@@ -407,7 +407,7 @@ private class PatchReader(private val data: ByteArray, private val format: Patch
         while (true) {
             val x = readByte().toLong() and 0xFF
             value += (x and 0x7F) * shift
-            if (x and 0x80 != 0L) break
+            if ((x and 0x80) != 0L) break
             shift = shift shl 7
             value += shift
         }
@@ -420,7 +420,7 @@ private class PatchReader(private val data: ByteArray, private val format: Patch
         while (true) {
             val x = readByte().toLong() and 0xFF
             value = (value shl 7) or (x and 0x7F)
-            if (x and 0x80 == 0L) break
+            if ((x and 0x80) == 0L) break
         }
         return value
     }

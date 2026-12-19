@@ -35,7 +35,7 @@ class RomPatcher(private val context: Context) {
         val candidates = PatchFormat.allExtensions.map { "$romBaseName.$it".lowercase() }.toSet()
         return try {
             directory.listFiles().firstOrNull { file ->
-                file.isFile && file.name?.lowercase() in candidates
+                file.isFile && file.name?.lowercase()?.let { it in candidates } == true
             }
         } catch (e: Exception) {
             Log.w(TAG, "Could not look for a patch next to ${rom.fileName}", e)
