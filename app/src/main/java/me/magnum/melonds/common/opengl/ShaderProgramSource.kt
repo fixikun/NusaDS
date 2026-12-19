@@ -153,6 +153,110 @@ class ShaderProgramSource private constructor(val textureFiltering: TextureFilte
                     "}"
         )
 
+        // NusaDS filters. Written in GLSL ES 3.00 so they can read the real texture size with textureSize() and use
+        // fwidth(), which keeps them correct when the internal resolution is scaled up.
+        private const val ES3_VERT_SHADER = "#version 300 es\n" +
+                "in vec2 vUV;\n" +
+                "in vec2 vPos;\n" +
+                "in float vAlpha;\n" +
+                "out vec2 uv;\n" +
+                "out float alpha;\n" +
+                "void main()\n" +
+                "{\n" +
+                "    gl_Position = vec4(vPos, 0.0, 1.0);\n" +
+                "    uv = vUV;\n" +
+                "    alpha = vAlpha;\n" +
+                "}"
+
+        private const val ES3_FRAG_HEADER = "#version 300 es\n" +
+                "precision highp float;\n" +
+                "uniform sampler2D tex;\n" +
+                "in vec2 uv;\n" +
+                "in float alpha;\n" +
+                "out vec4 fragColor;\n"
+
+        // Integer-scales each texel with nearest sampling, then blends only the edge between texels. Pixels stay
+        // square and sharp at any screen size, without the shimmer of plain nearest filtering.
+        val SharpBilinearShader = ShaderProgramSource(
+            TextureFiltering.LINEAR,
+            ES3_VERT_SHADER,
+            ES3_FRAG_HEADER +
+                    "void main()\n" +
+                    "{\n" +
+                    "    vec2 texSize = vec2(textureSize(tex, 0));\n" +
+                    "    vec2 texel = uv * texSize;\n" +
+                    "    vec2 scale = max(floor(1.0 / max(fwidth(texel), vec2(1e-4))), vec2(1.0));\n" +
+                    "    vec2 regionRange = 0.5 - 0.5 / scale;\n" +
+                    "    vec2 centerDist = fract(texel) - 0.5;\n" +
+                    "    vec2 f = (centerDist - clamp(centerDist, -regionRange, regionRange)) * scale + 0.5;\n" +
+                    "    vec2 sampleUv = (floor(texel) + f) / texSize;\n" +
+                    "    fragColor = vec4(texture(tex, sampleUv).bgr, alpha);\n" +
+                    "}"
+        )
+
+        // Simple CRT look: soft horizontal scanlines on the native DS rows, an RGB aperture-grille mask on the
+        // output pixels and a brightness boost to make up for the darkening.
+        val CrtShader = ShaderProgramSource(
+            TextureFiltering.LINEAR,
+            ES3_VERT_SHADER,
+            ES3_FRAG_HEADER +
+                    "const float SCANLINE_STRENGTH = 0.45;\n" +
+                    "const float MASK_STRENGTH = 0.25;\n" +
+                    "const float BRIGHTNESS = 1.25;\n" +
+                    "void main()\n" +
+                    "{\n" +
+                    "    vec2 texSize = vec2(textureSize(tex, 0));\n" +
+                    "    float internalScale = max(texSize.x / 256.0, 1.0);\n" +
+                    "    float row = uv.y * texSize.y / internalScale;\n" +
+                    "    vec3 color = texture(tex, uv).bgr;\n" +
+                    "    float dist = fract(row) - 0.5;\n" +
+                    "    float luma = dot(color, vec3(0.299, 0.587, 0.114));\n" +
+                    "    float beam = mix(SCANLINE_STRENGTH, SCANLINE_STRENGTH * 0.4, luma);\n" +
+                    "    float scan = 1.0 - beam * smoothstep(0.0, 0.5, abs(dist) * 2.0 - 0.3);\n" +
+                    "    int phase = int(mod(gl_FragCoord.x, 3.0));\n" +
+                    "    vec3 mask = vec3(1.0 - MASK_STRENGTH);\n" +
+                    "    if (phase == 0) mask.r = 1.0; else if (phase == 1) mask.g = 1.0; else mask.b = 1.0;\n" +
+                    "    fragColor = vec4(clamp(color * scan * mask * BRIGHTNESS, 0.0, 1.0), alpha);\n" +
+                    "}"
+        )
+
+        // Approximates the washed-out colours of the original DS LCD: lower contrast and saturation, a slightly
+        // warm tint and a darker gamma. Useful for games whose palettes were tuned for that screen.
+        val NdsColorShader = ShaderProgramSource(
+            TextureFiltering.NEAREST,
+            ES3_VERT_SHADER,
+            ES3_FRAG_HEADER +
+                    "const mat3 LCD = mat3(\n" +
+                    "    0.86, 0.06, 0.04,\n" +
+                    "    0.12, 0.82, 0.12,\n" +
+                    "    0.02, 0.12, 0.84);\n" +
+                    "void main()\n" +
+                    "{\n" +
+                    "    vec3 color = texture(tex, uv).bgr;\n" +
+                    "    vec3 linear = pow(color, vec3(2.2));\n" +
+                    "    vec3 lcd = clamp(LCD * linear, 0.0, 1.0);\n" +
+                    "    vec3 outColor = pow(lcd, vec3(1.0 / 2.0)) * 0.94 + 0.02;\n" +
+                    "    fragColor = vec4(outColor, alpha);\n" +
+                    "}"
+        )
+
+        // Boosts saturation and contrast a little for a more vivid picture on modern phone screens.
+        val VibrantShader = ShaderProgramSource(
+            TextureFiltering.NEAREST,
+            ES3_VERT_SHADER,
+            ES3_FRAG_HEADER +
+                    "const float SATURATION = 1.3;\n" +
+                    "const float CONTRAST = 1.08;\n" +
+                    "void main()\n" +
+                    "{\n" +
+                    "    vec3 color = texture(tex, uv).bgr;\n" +
+                    "    float luma = dot(color, vec3(0.299, 0.587, 0.114));\n" +
+                    "    color = mix(vec3(luma), color, SATURATION);\n" +
+                    "    color = (color - 0.5) * CONTRAST + 0.5;\n" +
+                    "    fragColor = vec4(clamp(color, 0.0, 1.0), alpha);\n" +
+                    "}"
+        )
+
         // Hyllian's 2xBR Shader
         //
         // Copyright (C) 2011 Hyllian/Jararaca - sergiogdb@gmail.com

@@ -550,6 +550,11 @@
         <item>HQ4X</item>
         <item>Quilez</item>
         <item>LCD</item>
+        <item>Garis pindai</item>
+        <item>Bilinear tajam</item>
+        <item>CRT</item>
+        <item>Warna LCD DS</item>
+        <item>Cerah</item>
     </string-array>
 
     <string-array name="dsi_camera_source_options">

@@ -12,6 +12,10 @@ object VideoFilterShaderProvider {
         VideoFiltering.QUILEZ to ShaderProgramSource.QuilezShader,
         VideoFiltering.LCD to ShaderProgramSource.LcdShader,
         VideoFiltering.SCANLINES to ShaderProgramSource.ScanlinesShader,
+        VideoFiltering.SHARP_BILINEAR to ShaderProgramSource.SharpBilinearShader,
+        VideoFiltering.CRT to ShaderProgramSource.CrtShader,
+        VideoFiltering.NDS_COLOR to ShaderProgramSource.NdsColorShader,
+        VideoFiltering.VIBRANT to ShaderProgramSource.VibrantShader,
     )
 
     fun getShaderSource(filtering: VideoFiltering): ShaderProgramSource =

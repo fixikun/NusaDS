@@ -54,6 +54,11 @@
         <item>hq4x</item>
         <item>quilez</item>
         <item>lcd</item>
+        <item>scanlines</item>
+        <item>sharp_bilinear</item>
+        <item>crt</item>
+        <item>nds_color</item>
+        <item>vibrant</item>
     </string-array>
 
     <string-array name="dsi_camera_source_values">

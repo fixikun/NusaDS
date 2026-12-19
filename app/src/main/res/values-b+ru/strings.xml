@@ -550,6 +550,11 @@
         <item>HQ4X</item>
         <item>Quilez</item>
         <item>LCD</item>
+        <item>Scanlines</item>
+        <item>Sharp bilinear</item>
+        <item>CRT</item>
+        <item>DS LCD colors</item>
+        <item>Vibrant</item>
     </string-array>
 
     <string-array name="dsi_camera_source_options">
