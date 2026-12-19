@@ -47,7 +47,7 @@
     </style>
 
     <!-- Cyan toolbar needs dark text in light mode; night mode overrides this -->
-    <style name="ToolbarOverlay" parent="ThemeOverlay.AppCompat.Light.ActionBar" />
+    <style name="ToolbarOverlay" parent="ThemeOverlay.AppCompat.ActionBar" />
 
     <style name="Toolbar.Button.Navigation" parent="Widget.AppCompat.Toolbar.Button.Navigation">
         <item name="tint">@color/colorOnPrimary</item>
